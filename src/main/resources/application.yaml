@@ -12,7 +12,9 @@ spring:
             - id: flow-manager
               uri: lb://FLOW-MANAGER
               predicates:
-                - Path=/api/v1/files/**
+                - Path=/api/v1/**
+              filters:
+              - TokenRelay=
 
             - id: flow-manager-docs
               uri: lb://FLOW-MANAGER
@@ -20,6 +22,25 @@ spring:
                 - Path=/v3/api-docs/flow-manager
               filters:
                 - RewritePath=/v3/api-docs/flow-manager, /v3/api-docs
+                - TokenRelay=
+  security:
+    oauth2:
+      client:
+        registration:
+          keycloak:
+            provider: keycloak
+            client-id: api-gateway
+            client-secret: ${KEYCLOAK_SECRET_KEY}
+            authorization-grant-type: authorization_code
+            client-authentication-method: client_secret_basic
+            scope: openid,profile,email
+        provider:
+          keycloak:
+            issuer-uri: http://localhost:8081/realms/my-realm
+            user-name-attribute: preferred_username
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8081/realms/my-realm
 
 springdoc:
   api-docs:
@@ -35,3 +56,8 @@ eureka:
   client:
     service-url:
       defaultZone: http://localhost:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true
+
