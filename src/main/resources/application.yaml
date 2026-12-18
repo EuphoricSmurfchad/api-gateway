@@ -14,7 +14,8 @@ spring:
               predicates:
                 - Path=/api/v1/**
               filters:
-              - TokenRelay=
+                - TokenRelay=
+                - AddUserLoginHeader=
 
             - id: flow-manager-docs
               uri: lb://FLOW-MANAGER
@@ -23,6 +24,7 @@ spring:
               filters:
                 - RewritePath=/v3/api-docs/flow-manager, /v3/api-docs
                 - TokenRelay=
+                - AddUserLoginHeader=
   security:
     oauth2:
       client:
@@ -30,7 +32,7 @@ spring:
           keycloak:
             provider: keycloak
             client-id: api-gateway
-            client-secret: ${KEYCLOAK_SECRET_KEY}
+            client-secret: wbRQGniCMAYs97ZDxrg9yb72OzIaiczMxLZApBV8d9uFbeW8B0iB8ucifbT7x3Sl3CKMth9zuBN279nqvFwlEg
             authorization-grant-type: authorization_code
             client-authentication-method: client_secret_basic
             scope: openid,profile,email
